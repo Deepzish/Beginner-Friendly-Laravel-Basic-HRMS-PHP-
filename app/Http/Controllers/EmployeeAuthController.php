@@ -42,16 +42,6 @@ public function login(Request $request)
 }
 
 
-//     public function dashboard()
-//     {
-//         if (!session('employee_logged_in')) {
-//         return redirect()->route('employee.login');
-//     }
-
-//     $employee = Employee::find(session('employee_id'));
-//     return view('employee.dashboard', compact('employee'));
-//     }
-
     public function logout()
     {
         Session::forget('employee_logged_in');
@@ -66,42 +56,6 @@ public function login(Request $request)
     return view('employee.profile', compact('employee'));
 }
 
-// public function dashboard()
-// {
-//     $employeeId = session('employee_id');
-
-//     $employee = Employee::find($employeeId);
-
-//     // Get rating
-//     $rating = PerformanceRating::where('employee_id', $employeeId)->value('rating') ?? 0;
-
-//     // Leave data
-//     //$totalLeaves = EmployeeLeave::where('employee_id', $employeeId)->count();
-
-
-// $employeeId = session('employee_id');
-
-// $leaves = EmployeeLeave::where('employee_id', $employeeId)->get();
-
-// // Calculate total leave days
-// $totalLeaveDays = 0;
-
-// foreach ($leaves as $leave) {
-//     $start = Carbon::parse($leave->start_date);
-//     $end = Carbon::parse($leave->end_date);
-
-//     $days = $start->diffInDays($end) + 1; // +1 to include start date
-//     $totalLeaveDays += $days;
-// }
-// return view('employee.dashboard', compact('employee', 'rating', 'totalLeaveDays', 'pendingLeaves'));
-
-
-//     $pendingLeaves = EmployeeLeave::where('employee_id', $employeeId)
-//                                   ->where('status', 'pending')
-//                                   ->count();
-
-//     return view('employee.dashboard', compact('employee', 'rating', 'totalLeaves', 'pendingLeaves'));
-// }
 
 
 public function dashboard()

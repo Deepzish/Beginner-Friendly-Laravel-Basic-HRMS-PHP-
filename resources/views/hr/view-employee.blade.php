@@ -42,6 +42,15 @@
                     {{ $emp->status === 'blocked' ? 'Unblock' : 'Block' }}
                 </a>
             </td>
+            <td>
+                <a href="{{ route('hr.employee.edit', $emp->id) }}"
+                    class="btn btn-primary btn-sm">
+                        Edit
+                    </a>
+
+            </td>
+
+           
         </tr>
         @endforeach
     </tbody>

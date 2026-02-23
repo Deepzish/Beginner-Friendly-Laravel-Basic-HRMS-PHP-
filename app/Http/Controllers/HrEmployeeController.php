@@ -42,6 +42,32 @@ class HrEmployeeController extends Controller
         return view('hr.view-employee', compact('employees'));
 
     }
+//Employee edit
+    public function edit($id)
+{
+    $employee = Employee::findOrFail($id);
+    return view('hr.edit-employee', compact('employee'));
+}
+
+public function update(Request $request, $id)
+{
+    $employee = Employee::findOrFail($id);
+
+    $request->validate([
+        'name' => 'required',
+        'email' => 'required|email|unique:employees,email,' . $id,
+        'phone' => 'required',
+        'department' => 'required',
+        'address' => 'nullable',
+        'date_of_joining' => 'required|date',
+    ]);
+
+    $employee->update($request->all());
+
+    return redirect()->route('hr.employee.index')
+        ->with('success', 'Employee updated successfully.');
+}
+
 
 public function toggleStatus($id)
 {

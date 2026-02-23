@@ -10,6 +10,7 @@
 
     <form action="{{ route('hr.employee.store') }}" method="POST" class="card p-4 shadow">
         @csrf
+        
 
         <div class="row mb-3">
             <div class="col-md-6">

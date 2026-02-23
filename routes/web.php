@@ -43,6 +43,11 @@ use App\Http\Controllers\HrController;
 Route::get('/admin/hr/add', [HrController::class, 'create']);
 Route::post('/admin/hr/store', [HrController::class, 'store'])->name('hr.store');
 
+//HR edit
+Route::get('/admin/hr/edit/{id}', [HrController::class, 'edit'])->name('hr.edit');
+Route::post('/admin/hr/update/{id}', [HrController::class, 'update'])->name('hr.update');
+
+
 use App\Http\Controllers\AdminController;
 
 Route::get('/admin/dashboard', [AdminController::class, 'dashboard']);
@@ -126,3 +131,12 @@ Route::get('/employee/leave/status', [LeaveEmployeeController::class, 'status'])
 use App\Http\Controllers\PerformanceController;
 
 Route::get('/employee/performance', [PerformanceController::class, 'view'])->name('employee.performance');
+
+//Employee Edit
+Route::get('/hr/employees/edit/{id}', [HrEmployeeController::class, 'edit'])
+    ->name('hr.employee.edit');
+
+Route::post('/hr/employees/update/{id}', [HrEmployeeController::class, 'update'])
+    ->name('hr.employee.update');
+
+

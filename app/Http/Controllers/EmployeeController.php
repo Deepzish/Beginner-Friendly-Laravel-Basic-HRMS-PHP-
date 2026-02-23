@@ -8,6 +8,6 @@ use Illuminate\Support\Facades\Hash;
 
 class EmployeeController extends Controller
 {
-   
-
+    //
 }
+  

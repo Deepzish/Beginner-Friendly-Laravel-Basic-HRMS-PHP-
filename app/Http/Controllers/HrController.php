@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\Hr;
 
 
+
 class HrController extends Controller
 {
    public function create()
@@ -46,6 +47,28 @@ public function toggleStatus($id)
     $hr->save();
 
     return redirect()->back()->with('success', 'HR status updated.');
+}
+
+
+//HR Edit
+
+
+public function edit($id)
+{
+    $hr = Hr::findOrFail($id);
+    return view('edit-hr', compact('hr'));
+}
+
+public function update(Request $request, $id)
+{
+    $hr = Hr::findOrFail($id);
+
+    $hr->name  = $request->name;
+    $hr->email = $request->email;
+    $hr->phone = $request->phone;
+    $hr->save();
+
+    return redirect()->route('hr.index')->with('success', 'HR updated successfully');
 }
 
 

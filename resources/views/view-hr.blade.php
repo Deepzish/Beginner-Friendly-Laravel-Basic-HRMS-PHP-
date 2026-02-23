@@ -24,6 +24,8 @@
         </div>
     </div>
 
+        
+
 
     <table class="table table-bordered table-striped">
         <thead class="table-dark">
@@ -54,6 +56,14 @@
                             {{ $hr->status ? 'Block' : 'Unblock' }}
                         </a>
                     </td>
+
+                        
+                            <td>
+                                <a href="{{ route('hr.edit', $hr->id) }}" class="btn btn-primary">
+                                    Edit
+                                </a>
+                            </td>
+                        
                 </tr>
             @endforeach
         </tbody>
